@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; worker-src 'self' blob:;">
+  <title>Anvil</title>
+  <link rel="stylesheet" href="../../node_modules/monaco-editor/min/vs/editor/editor.main.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header id="topbar">
+    <span class="brand">⚒ Anvil</span>
+    <button id="btn-open">Open Folder</button>
+    <span id="workspace-name" class="muted">No folder open</span>
+    <span class="spacer"></span>
+    <span id="mcp-status" class="pill">MCP: starting…</span>
+    <button id="btn-settings">Settings</button>
+  </header>
+
+  <main id="layout">
+    <aside id="sidebar">
+      <div class="panel-title">EXPLORER</div>
+      <div id="tree"></div>
+    </aside>
+
+    <section id="editor-area">
+      <div id="tabs"></div>
+      <div id="editor"></div>
+      <div id="welcome">
+        <h1>⚒ Anvil</h1>
+        <p>Open a folder, pick a file, and ask the agent on the right.</p>
+        <p class="muted">Ctrl+S saves · Ctrl+L focuses the agent</p>
+      </div>
+    </section>
+
+    <aside id="chat">
+      <div class="panel-title">
+        AGENT <span id="model-name" class="muted"></span>
+        <span class="spacer"></span>
+        <button id="btn-new-chat" class="small">New chat</button>
+      </div>
+      <div id="messages"></div>
+      <div id="composer">
+        <textarea id="prompt" rows="4" placeholder="Ask the agent to build, fix or explain… (Enter to send, Shift+Enter for a new line)"></textarea>
+        <div class="composer-actions">
+          <span id="status" class="muted"></span>
+          <button id="btn-stop" class="small" hidden>Stop</button>
+          <button id="btn-send">Send</button>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <div id="modal" hidden>
+    <div class="modal-box">
+      <div id="modal-title" class="modal-title"></div>
+      <div id="modal-body"></div>
+      <div class="modal-actions">
+        <button id="modal-reject" class="secondary">Reject</button>
+        <button id="modal-accept">Accept</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../node_modules/monaco-editor/min/vs/loader.js"></script>
+  <script>
+    require.config({ paths: { vs: '../../node_modules/monaco-editor/min/vs' } });
+    require(['vs/editor/editor.main'], () => window.dispatchEvent(new Event('monaco-ready')));
+  </script>
+  <script src="renderer.js"></script>
+</body>
+</html>

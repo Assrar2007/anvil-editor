@@ -1,0 +1,20 @@
+{
+  "name": "anvil-editor",
+  "productName": "Anvil",
+  "version": "0.1.0",
+  "description": "Your own AI code editor: Monaco + a Claude agent + MCP tools (REA built in).",
+  "main": "src/main.js",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "test:mcp": "node scripts/test-mcp.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "monaco-editor": "^0.58.0"
+  },
+  "devDependencies": {
+    "electron": "^45.8.3"
+  }
+}
