@@ -5,6 +5,8 @@ a **Claude coding agent**, and an **MCP client** that loads your MCP servers —
 **REA (Reverse Engineer Anything)** preconfigured, so the agent can inspect built apps,
 binaries and websites while it codes.
 
+![Anvil editor: file explorer, Monaco editor and the agent panel, with REA connected over MCP](docs/screenshot.png)
+
 ## Features
 
 - File explorer, tabs, syntax highlighting, Ctrl+S to save
